@@ -1,7 +1,10 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 function EmployeeList() {
+  const navigate = useNavigate();
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -80,9 +83,10 @@ function EmployeeList() {
 
       {selected && (
         <div className="modal">
-          <h3>{selected.first_name} {selected.last_name}</h3>
+          <h3>{selected.first_name}</h3>
           <p>Staatus: {selected.status ?? 'Puudub'}</p>
           <button onClick={() => setSelected(null)}>Sulge</button>
+          <button onClick={() => navigate(`/employee/${selected.employee_id}`)}>Ava töötaja</button>
         </div>
       )}
     </div>
