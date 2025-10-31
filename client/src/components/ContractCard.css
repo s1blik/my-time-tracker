@@ -1,0 +1,12 @@
+.contract-card {
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px;
+  background-color: #eef2f7;
+  box-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+}
+.contract-card h3 {
+  margin-bottom: 12px;
+  color: #2c3e50;
+}

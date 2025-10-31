@@ -1,0 +1,116 @@
+import logo from './logo.svg';
+import './App.css';
+import React, { useEffect, useState }  from 'react';
+import EmployeeCard from './components/EmployeeCard';
+import ContractCard from './components/ContractCard';
+import ContractList from './components/ContractList';
+import EmployeeList from './components/EmployeeList';
+
+const [employee, setEmployee] = useState(null);
+const [contract, setContract] = useState(null);
+const [contracts, setContracts] = useState([]);
+
+useEffect(() => {
+  // Töötaja info
+  fetch('http://localhost:3001/api/employee')
+    .then(res => res.json())
+    .then(data => {
+      setEmployee(data[0]); // eeldame, et esimene kirje on aktiivne töötaja
+    });
+
+  // Üksik leping
+  fetch('http://localhost:3001/api/contract')
+    .then(res => res.json())
+    .then(data => {
+      setContract(data[0]); // või filtreeri vastavalt
+    });
+
+  // Kõik lepingud
+  fetch('http://localhost:3001/api/contracts')
+    .then(res => res.json())
+    .then(data => {
+      setContracts(data);
+    });
+}, []);
+
+
+function App() {
+  const employee = {
+    id: 'EMP001',
+    name: 'Ranno Tamm',
+    status: 'Active',
+    position: {
+      id: 'POS123',
+      title: 'ERP Developer',
+      description: 'Responsible for customizing and maintaining ERP systems.'
+    }
+  };
+
+    const contract = {
+    id: 'CON456',
+    startDate: '2025-01-01',
+    endDate: null,
+    workHours: 40,
+    type: 'Full-time'
+  };
+
+    const contracts = [
+    {
+      id: 'CON001',
+      startDate: '2024-01-01',
+      endDate: '2024-12-31',
+      workHours: 40,
+      type: 'Full-time'
+    },
+    {
+      id: 'CON002',
+      startDate: '2025-01-01',
+      endDate: null,
+      workHours: 32,
+      type: 'Part-time'
+    }
+  ];
+
+
+
+   return (
+    <div>
+      <h1>Employee Overview</h1>
+      <EmployeeCard employee={employee} />
+      <ContractCard contract={contract} />
+      <ContractList contracts={contracts} />
+      <EmployeeList />
+
+
+    </div>
+  );
+}
+export default App;
+
+
+
+/*
+function App() {
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} className="App-logo" alt="logo" />
+        <p>
+          Edit <code>src/App.js</code> and save to reload.
+        </p>
+        <a
+          className="App-link"
+          href="https://reactjs.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn React
+        </a>
+      </header>
+      <h1>Hello Ranno!</h1>
+          <p>This will be your time-tracking app.</p>          
+      </div>
+  );
+}
+  */
+
