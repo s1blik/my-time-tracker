@@ -35,7 +35,7 @@ app.get('/', (req, res) => {
 // API: töötajate nimekiri
 app.get('/api/employees', async (req, res) => {
   try {
-    await sql.connect(config);
+    await sql.connect(sqlConfig);
     const result = await sql.query('SELECT * FROM employees');
     res.json(result.recordset);
   } catch (err) {
@@ -46,7 +46,7 @@ app.get('/api/employees', async (req, res) => {
 
 app.get('/api/contracts', async (req, res) => {
   try {
-    await sql.connect(config);
+    await sql.connect(sqlConfig);
     const result = await sql.query('SELECT * FROM contract_view');
     res.json(result.recordset);
   } catch (err) {
@@ -57,7 +57,7 @@ app.get('/api/contracts', async (req, res) => {
 
 app.get('/api/positions', async (req, res) => {
   try {
-    await sql.connect(config);
+    await sql.connect(sqlConfig);
     const result = await sql.query('SELECT * FROM positions');
     res.json(result.recordset);
   } catch (err) {
@@ -68,7 +68,7 @@ app.get('/api/positions', async (req, res) => {
 
 app.get('/api/contract/:employeeId', async (req, res) => {
  try{
-    await sql.connect(config);
+    await sql.connect(sqlConfig);
     const { employeeId } = req.params;
     const result = await sql.query('SELECT TOP 1 * FROM contracts WHERE employeeId = `${employeeId}´');
     res.json(result.recordset);
@@ -80,7 +80,7 @@ app.get('/api/contract/:employeeId', async (req, res) => {
 
 app.get('/api/employees/:employeeId', async (req, res) => {
   try {
-    await sql.connect(config);
+    await sql.connect(sqlConfig);
     const { employeeId } = req.params;
     const result = await sql.query('SELECT * FROM employees WHERE employeeId = `${employeeId}´');
     res.json(result.recordset);
